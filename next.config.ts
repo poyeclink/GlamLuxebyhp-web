@@ -13,6 +13,15 @@ const nextConfig: NextConfig = {
   // el archivo no viaja en el bundle serverless de esa ruta.
   outputFileTracingIncludes: {
     "/admin/reportes/pdf": ["./public/brand/glamluxe-horizontal-color-oscuro.svg"],
+    "/guia-administradora": ["./docs/GUIA-ADMINISTRADORA.md"],
+  },
+  async headers() {
+    return [
+      {
+        source: "/guia-administradora",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
+      },
+    ];
   },
   images: {
     remotePatterns: [

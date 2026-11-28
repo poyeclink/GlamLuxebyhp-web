@@ -1,0 +1,73 @@
+{
+  "brand": {
+    "name": "Glam Luxe by HJ",
+    "wordmark": "GLAMLUXE by HJ",
+    "founder": "Hazell Pleitez",
+    "location": "New York",
+    "categories": ["ropa", "carteras", "lentes de sol", "zapatos", "accesorios"],
+    "model": "Mayoreo y detal",
+    "values": ["Glam: brillo y detalle", "Luxe: lujo sobrio y minimalista", "by HJ: firma personal y cercanía"],
+    "design_principle": "Minimalismo que vende: un mensaje y una acción por pieza; el brillo es acento, no ruido."
+  },
+  "business_rules": {
+    "wholesale_threshold_items": 6,
+    "wholesale_applies_to": "todo el pedido",
+    "order_reservation_days": 3,
+    "payment_methods": ["tarjeta", "Zelle", "Cash App", "PayPal"],
+    "returns": "Venta final; solo daño de fábrica reportado en 24 horas"
+  },
+  "colors": {
+    "negro_noche": { "hex": "#0A0A0B", "use": "fondos premium, texto, botón principal" },
+    "zafiro": { "hex": "#1B6FB8", "use": "acento sobre blanco, links, precio mayorista" },
+    "azul_hielo": { "hex": "#5CB8F0", "use": "acento sobre negro, brillos, líneas de luz" },
+    "blanco": { "hex": "#FFFFFF", "use": "respiro, fondos de catálogo" },
+    "bruma": { "hex": "#EAF6FD", "use": "fondos suaves, bandas promocionales" },
+    "piedra": { "hex": "#F4F4F5", "use": "superficies, tarjetas" },
+    "grafito": { "hex": "#52525B", "use": "texto secundario" },
+    "ratio": "60% negro/blanco, 30% neutros y fotografía, 10% azul"
+  },
+  "typography": {
+    "display": { "family": "Bodoni Moda", "use": "títulos, colecciones, campañas" },
+    "script": { "family": "Pinyon Script", "use": "solo acentos de 1-2 palabras; nunca párrafos ni precios" },
+    "body": { "family": "Jost", "use": "interfaz, precios, botones, descripciones" },
+    "source": "Google Fonts (OFL, uso comercial permitido)"
+  },
+  "logo": {
+    "pieces": {
+      "principal": "hero, portadas, empaque",
+      "horizontal": "header web, email, facturas",
+      "wordmark": "pies de página, etiquetas textiles",
+      "sello": "perfil de redes, stickers, sello",
+      "isotipo": "favicon, icono de app, marca de agua"
+    },
+    "colorways": {
+      "color-claro": "fondos claros",
+      "color-oscuro": "fondos negros o fotos oscuras",
+      "cromado": "solo campañas grandes sobre negro",
+      "blanco": "fotos con mucho detalle / fondos oscuros",
+      "negro": "fotos claras, sellos, grabado"
+    },
+    "files_svg": "public/brand/",
+    "files_png": "public/brand/png/",
+    "rules": [
+      "Nunca dejar que una IA dibuje o recree el logo: superponer siempre el archivo real",
+      "Espacio libre mínimo = altura del destello del diamante",
+      "No deformar, rotar, recolorear ni agregar sombras",
+      "Cromado nunca sobre blanco ni en tamaños pequeños"
+    ]
+  },
+  "graphic_elements": ["diamante", "destello de 4 puntas", "línea de luz azul", "patrón facetado", "badge 'Mayoreo 6+ piezas'"],
+  "art_direction": {
+    "scenes": ["estudio nocturno", "catálogo limpio", "Nueva York lifestyle", "detalle macro"],
+    "grading": "frío, negros profundos, luces nítidas, acento azul hielo",
+    "avoid": ["tonos cálidos o anaranjados", "filtros vintage", "fondos recargados", "texto generado por IA", "productos alterados"]
+  },
+  "voice": {
+    "personality": "segura, pulida, cercana, práctica",
+    "languages": ["es", "en"],
+    "emojis_max": 2,
+    "emojis_allowed": ["✦", "💎", "🖤"],
+    "ctas": ["Compra ya", "Arma tu pedido mayorista", "Ver colección", "Escríbenos por WhatsApp", "Shop now", "Shop wholesale"],
+    "taglines_pending_approval": ["Shine at wholesale.", "Lujo que se multiplica.", "Your glam, by the dozen.", "Brilla por mayor."]
+  }
+}

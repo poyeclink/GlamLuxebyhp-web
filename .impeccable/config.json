@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "branding/brand-book.html"
+        ],
+        "createdAt": "2026-10-04T02:13:03.710Z",
+        "reason": "Claude: the faceted diamond pattern is a documented brand element derived from the client's diamond logo, shown as a swatch in the brand book"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "branding/brand-book.html"
+        ],
+        "createdAt": "2026-10-04T02:13:09.985Z",
+        "reason": "Claude: the client-chosen logo reference (glowing blue lines on black) makes the light line a documented brand element"
+      }
+    ]
+  }
+}

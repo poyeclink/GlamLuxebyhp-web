@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glam Luxe by HJ · Brand Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0A0A0B; --white: #FFFFFF; --sapphire: #1B6FB8; --ice: #5CB8F0; --mist: #EAF6FD;
+    --stone: #F4F4F5; --graphite: #52525B; --line: #E4E4E7;
+    --display: "Bodoni Moda", serif; --script: "Pinyon Script", cursive; --body: "Jost", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: var(--body); font-weight: 400; color: var(--ink); background: var(--white); line-height: 1.6; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+  section { padding: 96px 0; border-top: 1px solid var(--line); }
+  .eyebrow { font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: var(--sapphire); font-weight: 500; }
+  h2 { font-family: var(--display); font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; margin: 10px 0 18px; }
+  h3 { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; font-weight: 500; margin-bottom: 8px; }
+  p.lead { font-size: 18px; color: var(--graphite); max-width: 720px; font-weight: 300; }
+  p, li { color: var(--graphite); font-size: 15px; }
+  ul { padding-left: 18px; }
+  .grid { display: grid; gap: 20px; }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .g4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .panel { border: 1px solid var(--line); border-radius: 14px; padding: 28px; background: var(--white); }
+  .dark { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .dark p, .dark li { color: #A1A1AA; }
+  .center { display: flex; align-items: center; justify-content: center; }
+  img { display: block; max-width: 100%; }
+  .do { border-top: 3px solid var(--sapphire); } .dont { border-top: 3px solid #B91C1C; }
+  code { font-size: 13px; background: var(--stone); padding: 2px 6px; border-radius: 4px; }
+
+  /* Portada */
+  .cover { background: var(--ink); color: var(--white); min-height: min(92vh, 860px); display: flex; align-items: center; border: 0; position: relative; overflow: hidden; }
+    .cover .wrap { position: relative; text-align: center; }
+  .cover img { width: min(640px, 90%); margin: 0 auto 36px; }
+  .cover p { color: #A1A1AA; letter-spacing: .3em; text-transform: uppercase; font-size: 12px; }
+
+  /* Color */
+  .swatch { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+  .swatch .chip { height: 140px; }
+  .swatch .meta { padding: 14px 16px; font-size: 13px; }
+  .swatch .meta b { display: block; font-size: 15px; color: var(--ink); font-weight: 500; }
+  .ratio { display: flex; height: 56px; border-radius: 12px; overflow: hidden; margin-top: 20px; }
+  .ratio div { display: flex; align-items: center; padding-left: 14px; font-size: 12px; letter-spacing: .1em; }
+
+  /* Tipografía */
+  .type-display { font-family: var(--display); font-size: 64px; line-height: 1; }
+  .type-script { font-family: var(--script); font-size: 64px; line-height: 1; color: var(--sapphire); }
+  .type-body { font-family: var(--body); font-size: 40px; line-height: 1; font-weight: 300; }
+  .scale div { display: flex; align-items: baseline; gap: 20px; border-bottom: 1px solid var(--line); padding: 14px 0; }
+  .scale span { width: 120px; font-size: 12px; color: #71717A; flex-shrink: 0; }
+
+  /* Elementos gráficos */
+  .lightline { height: 3px; border-radius: 3px; background: var(--ice); box-shadow: 0 0 12px 2px rgba(92,184,240,.7); }
+  .facets { background-color: var(--ink);
+    background-image: linear-gradient(60deg, rgba(92,184,240,.28) 1px, transparent 1px), linear-gradient(-60deg, rgba(92,184,240,.28) 1px, transparent 1px);
+    background-size: 44px 76px; }
+  .badge { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--sapphire); color: var(--sapphire); border-radius: 999px; padding: 6px 14px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; }
+  .btn { display: inline-block; padding: 14px 28px; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; font-weight: 500; border-radius: 2px; }
+  .btn-primary { background: var(--ink); color: var(--white); }
+  .btn-accent { background: var(--sapphire); color: var(--white); }
+  .btn-ghost { border: 1px solid var(--ink); color: var(--ink); }
+
+  /* Fotografía */
+  .photo { border-radius: 14px; aspect-ratio: 4/5; display: flex; align-items: flex-end; padding: 18px; color: var(--white); font-size: 13px; letter-spacing: .08em; }
+  .ph-studio { background: radial-gradient(circle at 70% 25%, rgba(92,184,240,.45), transparent 45%), linear-gradient(160deg, #1a1f26, #050506); }
+  .ph-catalog { background: linear-gradient(180deg, #FAFAFA, #E9EBEE); color: var(--ink); }
+  .ph-street { background: linear-gradient(180deg, rgba(10,10,11,.1), rgba(10,10,11,.85)), linear-gradient(120deg, #2b3a4a, #8aa3b8 55%, #1d2733); }
+  .ph-detail { background: radial-gradient(circle at 40% 40%, #DCEFFB, #6C8FA8 45%, #0A0A0B 80%); }
+
+  /* Aplicaciones */
+  .mock-label { font-size: 12px; color: #71717A; margin-top: 10px; text-align: center; }
+  .ig { aspect-ratio: 1; border-radius: 10px; position: relative; overflow: hidden; }
+  .story { aspect-ratio: 9/16; border-radius: 16px; position: relative; overflow: hidden; max-width: 270px; margin: 0 auto; }
+  .card { aspect-ratio: 3.5/2; border-radius: 8px; box-shadow: 0 12px 30px rgba(0,0,0,.18); position: relative; overflow: hidden; }
+  .tag { width: 150px; height: 260px; border-radius: 8px; position: relative; margin: 0 auto; box-shadow: 0 12px 30px rgba(0,0,0,.18); }
+  .tag::before { content: ""; position: absolute; top: 16px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--white); box-shadow: inset 0 0 0 2px #d4d4d8; }
+  .bag { width: 220px; height: 260px; margin: 40px auto 0; position: relative; border-radius: 4px 4px 8px 8px; box-shadow: 0 18px 40px rgba(0,0,0,.25); }
+  .bag::before { content: ""; position: absolute; top: -38px; left: 50%; width: 90px; height: 70px; margin-left: -45px; border: 4px solid var(--ice); border-bottom: 0; border-radius: 50px 50px 0 0; }
+  .email { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .hero { border-radius: 14px; overflow: hidden; display: grid; grid-template-columns: 1.1fr 1fr; min-height: 380px; }
+  .abs { position: absolute; }
+  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="wrap">
+    <img src="logo-set/glamluxe-principal-cromado.svg" alt="Glam Luxe by HJ">
+    <p>Brand Book · v1 · Nueva York</p>
+  </div>
+</header>
+
+<!-- 01 ESENCIA -->
+<section><div class="wrap">
+  <span class="eyebrow">01 · Esencia</span>
+  <h2>Moda con brillo propio,<br>a precio de mayorista.</h2>
+  <p class="lead">Glam Luxe by HJ es la marca de moda de Hazell Pleitez en Nueva York: ropa, carteras, lentes de sol, zapatos y accesorios al por mayor y al detal. Su promesa es que verse lujosa no requiere pagar lujo, y que comprar por volumen tampoco obliga a renunciar al estilo.</p>
+  <div class="grid g3" style="margin-top:40px">
+    <div class="panel"><h3>Glam</h3><p>El brillo: el diamante, la luz azul y el detalle que se nota. Es lo que vuelve la marca memorable.</p></div>
+    <div class="panel"><h3>Luxe</h3><p>Lujo sobrio: negro profundo, tipografía editorial, mucho espacio. Elegancia que no grita.</p></div>
+    <div class="panel"><h3>by HJ</h3><p>La firma personal de Hazell: cercanía, criterio propio y confianza de trato directo.</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="panel"><h3>Personalidad</h3><p>Segura, pulida, cercana y práctica. Habla como una estilista que también sabe de negocios.</p></div>
+    <div class="panel"><h3>Principio de diseño</h3><p><b>Minimalismo que vende.</b> Cada pieza tiene un solo mensaje y una sola acción. El brillo se usa como acento, nunca como ruido.</p></div>
+  </div>
+</div></section>
+
+<!-- 02 LOGO -->
+<section><div class="wrap">
+  <span class="eyebrow">02 · Sistema de logo</span>
+  <h2>Un diamante, cinco formatos.</h2>
+  <p class="lead">Todas las piezas salen del mismo dibujo. Se elige según el espacio disponible, no según el gusto. Los archivos están en <code>public/brand/</code> (SVG) y <code>public/brand/png/</code>.</p>
+  <div class="grid g3" style="margin-top:40px">
+    <div><div class="panel center" style="height:220px"><img src="logo-set/glamluxe-principal-color-claro.svg" alt="" style="max-height:170px"></div><p class="mock-label"><b>Principal</b>: hero, portadas, empaque</p></div>
+    <div><div class="panel center" style="height:220px"><img src="logo-set/glamluxe-horizontal-color-claro.svg" alt="" style="max-height:90px"></div><p class="mock-label"><b>Horizontal</b>: header web, email, facturas</p></div>
+    <div><div class="panel center" style="height:220px"><img src="logo-set/glamluxe-wordmark-color-claro.svg" alt="" style="max-height:110px"></div><p class="mock-label"><b>Wordmark</b>: pies de página, etiquetas textiles</p></div>
+    <div><div class="panel dark center" style="height:220px"><img src="logo-set/glamluxe-sello-cromado.svg" alt="" style="max-height:180px"></div><p class="mock-label"><b>Sello</b>: perfil de redes, stickers, sello</p></div>
+    <div><div class="panel dark center" style="height:220px"><img src="logo-set/glamluxe-isotipo-color-oscuro.svg" alt="" style="max-height:120px"></div><p class="mock-label"><b>Isotipo</b>: favicon, icono app, marca de agua</p></div>
+    <div><div class="panel dark center" style="height:220px"><img src="logo-set/glamluxe-principal-cromado.svg" alt="" style="max-height:170px"></div><p class="mock-label"><b>Cromado</b>: solo campañas y piezas grandes sobre negro</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:28px">
+    <div class="panel do"><h3>Sí</h3><ul>
+      <li>Espacio libre alrededor = altura del destello (✦) del diamante.</li>
+      <li>Tamaños mínimos: horizontal 140px de ancho, principal 180px, isotipo 16px.</li>
+      <li>Sobre fondo claro, <code>color-claro</code>; sobre negro o foto oscura, <code>color-oscuro</code> o <code>cromado</code>.</li>
+      <li>Sobre fotos con mucho detalle, versión <code>blanco</code> o <code>negro</code>.</li>
+    </ul></div>
+    <div class="panel dont"><h3>No</h3><ul>
+      <li>Pedirle a una IA que dibuje o "recree" el logo. Siempre se superpone el archivo real.</li>
+      <li>Deformar, rotar, cambiar colores, agregar sombras o contornos.</li>
+      <li>Cromado sobre fondo blanco o en tamaños pequeños.</li>
+      <li>Escribir el nombre con otra tipografía.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<!-- 03 COLOR -->
+<section><div class="wrap">
+  <span class="eyebrow">03 · Color</span>
+  <h2>Negro que enmarca, azul que brilla.</h2>
+  <p class="lead">El negro y el blanco hacen el trabajo pesado; el azul aparece donde queremos la mirada: el diamante, el precio mayorista y el botón de compra.</p>
+  <div class="grid g4" style="margin-top:40px">
+    <div class="swatch"><div class="chip" style="background:#0A0A0B"></div><div class="meta"><b>Negro Noche</b>#0A0A0B · RGB 10 10 11<br>Fondos premium, texto, botón principal</div></div>
+    <div class="swatch"><div class="chip" style="background:#1B6FB8"></div><div class="meta"><b>Zafiro</b>#1B6FB8 · RGB 27 111 184<br>Acento sobre blanco, links, precio mayorista</div></div>
+    <div class="swatch"><div class="chip" style="background:#5CB8F0"></div><div class="meta"><b>Azul Hielo</b>#5CB8F0 · RGB 92 184 240<br>Acento sobre negro, brillos, líneas de luz</div></div>
+    <div class="swatch"><div class="chip" style="background:#FFFFFF"></div><div class="meta"><b>Blanco</b>#FFFFFF<br>Respiro, fondos de catálogo</div></div>
+    <div class="swatch"><div class="chip" style="background:#EAF6FD"></div><div class="meta"><b>Bruma</b>#EAF6FD<br>Fondos suaves, bandas promocionales</div></div>
+    <div class="swatch"><div class="chip" style="background:#F4F4F5"></div><div class="meta"><b>Piedra</b>#F4F4F5<br>Superficies, tarjetas de producto</div></div>
+    <div class="swatch"><div class="chip" style="background:#52525B"></div><div class="meta"><b>Grafito</b>#52525B<br>Texto secundario</div></div>
+  </div>
+  <h3 style="margin-top:40px">Proporción en cada pieza</h3>
+  <div class="ratio">
+    <div style="flex:60;background:var(--ink);color:#fff">60% NEGRO / BLANCO</div>
+    <div style="flex:30;background:var(--stone)">30% NEUTROS + FOTO</div>
+    <div style="flex:10;background:var(--sapphire);color:#fff;padding-left:8px">10% AZUL</div>
+  </div>
+</div></section>
+
+<!-- 04 TIPOGRAFIA -->
+<section><div class="wrap">
+  <span class="eyebrow">04 · Tipografía</span>
+  <h2>Editorial, firma y claridad.</h2>
+  <div class="grid g3" style="margin-top:32px">
+    <div class="panel"><div class="type-display">Aa</div><h3 style="margin-top:18px">Bodoni Moda</h3><p>Títulos, nombres de colección, frases de campaña. La voz de revista de moda.</p></div>
+    <div class="panel"><div class="type-script">Aa</div><h3 style="margin-top:18px">Pinyon Script</h3><p>Solo acentos de una o dos palabras ("by HJ", "new in", firmas). Nunca en párrafos ni precios.</p></div>
+    <div class="panel"><div class="type-body">Aa</div><h3 style="margin-top:18px">Jost</h3><p>Interfaz, precios, botones, descripciones. Geométrica y limpia, con un aire de moda clásica.</p></div>
+  </div>
+  <div class="scale" style="margin-top:32px">
+    <div><span>Display · 64</span><b style="font-family:var(--display);font-weight:400;font-size:56px;line-height:1">New Arrivals</b></div>
+    <div><span>Título · 32</span><b style="font-family:var(--display);font-weight:400;font-size:32px">Carteras de temporada</b></div>
+    <div><span>Acento · 36</span><b style="font-family:var(--script);font-weight:400;font-size:36px;color:var(--sapphire)">new in</b></div>
+    <div><span>Etiqueta · 12</span><b style="font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:500">Precio mayorista</b></div>
+    <div><span>Texto · 16</span><b style="font-weight:300;font-size:16px">Comprando 6 piezas o más, todo tu pedido pasa a precio mayorista.</b></div>
+  </div>
+  <p style="margin-top:16px">Las tres son gratuitas en Google Fonts, con licencia que permite uso comercial. En Canva: buscar "Bodoni Moda", "Pinyon Script" y "Jost".</p>
+</div></section>
+
+<!-- 05 ELEMENTOS -->
+<section><div class="wrap">
+  <span class="eyebrow">05 · Elementos gráficos</span>
+  <h2>El kit que hace que todo se vea "Glam Luxe".</h2>
+  <p class="lead">Estos elementos reconocibles permiten que cualquier arte, incluso uno generado con IA, se sienta de la marca. Basta con usar uno o dos por pieza.</p>
+  <div class="grid g3" style="margin-top:40px">
+    <div class="panel dark center" style="height:200px;flex-direction:column;gap:18px"><img src="logo-set/glamluxe-isotipo-color-oscuro.svg" alt="" style="height:80px"><p>Diamante: sello, viñeta, loader</p></div>
+    <div class="panel dark center" style="height:200px;flex-direction:column;gap:30px"><div class="lightline" style="width:80%"></div><p>Línea de luz: separa título y texto, enmarca precios</p></div>
+    <div class="panel dark center" style="height:200px;flex-direction:column;gap:18px"><span style="font-size:56px;color:var(--ice);text-shadow:0 0 14px rgba(92,184,240,.8)">✦</span><p>Destello: el detalle "glam" de las esquinas</p></div>
+    <div class="panel facets center" style="height:200px"><p style="color:#fff">Patrón facetado: fondos de stories y banners</p></div>
+    <div class="panel center" style="height:200px;flex-direction:column;gap:16px"><span class="badge">◆ Mayoreo 6+ piezas</span><p>Badge de mayoreo</p></div>
+    <div class="panel center" style="height:200px;flex-direction:column;gap:12px"><span class="btn btn-primary">Comprar ahora</span><span class="btn btn-accent">Comprar al por mayor</span></div>
+  </div>
+</div></section>
+
+<!-- 06 FOTOGRAFIA -->
+<section><div class="wrap">
+  <span class="eyebrow">06 · Dirección de arte</span>
+  <h2>Cuatro escenas, una misma luz.</h2>
+  <p class="lead">Toda imagen, sea foto real o generada con IA, sigue la misma temperatura: tonos fríos, negros profundos, luces nítidas y un toque de azul. Nunca tonos cálidos anaranjados ni filtros vintage.</p>
+  <div class="grid g4" style="margin-top:40px">
+    <div><div class="photo ph-studio">Estudio nocturno</div><p class="mock-label">Campañas y hero: producto sobre negro, luz lateral azul</p></div>
+    <div><div class="photo ph-catalog">Catálogo limpio</div><p class="mock-label">Tienda online: fondo blanco/gris, luz suave, sin sombras duras</p></div>
+    <div><div class="photo ph-street">Nueva York</div><p class="mock-label">Redes: SoHo, brownstones, rooftops de noche, taxis desenfocados</p></div>
+    <div><div class="photo ph-detail">Detalle</div><p class="mock-label">Macro de herrajes, texturas y brillos</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:28px">
+    <div class="panel do"><h3>Sí</h3><ul><li>Producto protagonista y nítido, con mucho espacio negativo para texto.</li><li>Composición centrada o con regla de tercios, de una sola idea.</li><li>Modelos con actitud segura, styling pulido y diversidad real.</li></ul></div>
+    <div class="panel dont"><h3>No</h3><ul><li>Fondos recargados, collage, muchos productos sin jerarquía.</li><li>Texto o logos escritos por la IA dentro de la imagen.</li><li>Manos o productos deformados: si la IA falla en el producto, se usa la foto real.</li></ul></div>
+  </div>
+</div></section>
+
+<!-- 07 VOZ -->
+<section><div class="wrap">
+  <span class="eyebrow">07 · Voz y tono</span>
+  <h2>Elegante para inspirar,<br>directa para vender.</h2>
+  <div class="grid g2" style="margin-top:32px">
+    <div class="panel"><h3>Cómo suena</h3><ul>
+      <li>Frases cortas y seguras, sin exceso de emojis (máximo 1 o 2: ✦ 💎 🖤).</li>
+      <li>Bilingüe: español e inglés, según el canal; un idioma por pieza, sin mezclar.</li>
+      <li>Siempre una acción clara: "Compra ya", "Arma tu pedido mayorista", "Escríbenos por WhatsApp".</li>
+      <li>Transparencia: precio mayorista desde 6 piezas; pedido reservado por 3 días; venta final.</li>
+    </ul></div>
+    <div class="panel"><h3>Ejemplos</h3>
+      <p><b style="color:var(--sapphire)">✓</b> "New in ✦ Carteras que elevan cualquier look. Desde 6 piezas, precio mayorista."</p>
+      <p><b style="color:var(--sapphire)">✓</b> "Shine on, NYC. Shop the drop — wholesale pricing from 6 pieces."</p>
+      <p><b style="color:#B91C1C">✗</b> "¡¡¡SUPER OFERTA!!! 🔥🔥🔥 Todo baratísimo, corre!!!"</p>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:20px"><h3>Taglines propuestas (por validar con Hazell)</h3>
+    <p style="font-family:var(--display);font-size:22px;color:var(--ink)">"Shine at wholesale." · "Lujo que se multiplica." · "Your glam, by the dozen." · "Brilla por mayor."</p>
+  </div>
+</div></section>
+
+<!-- 08 APLICACIONES -->
+<section><div class="wrap">
+  <span class="eyebrow">08 · Aplicaciones</span>
+  <h2>La marca en el mundo real.</h2>
+  <div class="grid g3" style="margin-top:40px;align-items:end">
+
+    <div>
+      <div class="ig ph-studio">
+        <img class="abs" src="logo-set/glamluxe-isotipo-color-oscuro.svg" alt="" style="top:18px;left:18px;width:34px">
+        <div class="abs" style="left:22px;right:22px;bottom:22px;color:#fff">
+          <div style="font-family:var(--script);font-size:30px;color:var(--ice);line-height:1">new in</div>
+          <div style="font-family:var(--display);font-size:30px;line-height:1.1">Noir Collection</div>
+          <div class="lightline" style="margin:12px 0;width:60px"></div>
+          <div style="font-size:11px;letter-spacing:.24em;text-transform:uppercase">Mayoreo desde 6 piezas</div>
+        </div>
+      </div>
+      <p class="mock-label">Post Instagram 1080×1080 · lanzamiento</p>
+    </div>
+
+    <div>
+      <div class="story facets">
+        <img class="abs" src="logo-set/glamluxe-horizontal-color-oscuro.svg" alt="" style="top:22px;left:50%;transform:translateX(-50%);width:150px">
+        <div class="abs ph-detail" style="top:22%;left:14%;right:14%;height:38%;border-radius:10px"></div>
+        <div class="abs" style="left:20px;right:20px;bottom:28px;text-align:center;color:#fff">
+          <div style="font-family:var(--display);font-size:26px;line-height:1.1">Arma tu pedido<br>mayorista</div>
+          <div style="font-size:11px;color:#A1A1AA;margin:8px 0 14px;letter-spacing:.1em">6+ piezas = precio especial en todo</div>
+          <span class="btn" style="background:var(--ice);color:var(--ink);padding:10px 18px;font-size:11px">Comprar ahora</span>
+        </div>
+      </div>
+      <p class="mock-label">Story 1080×1920 · promoción mayorista</p>
+    </div>
+
+    <div>
+      <div class="ig" style="background:var(--white);border:1px solid var(--line)">
+        <div class="abs ph-catalog" style="inset:0 0 30% 0"></div>
+        <span class="abs badge" style="top:14px;left:14px;background:#fff">◆ Mayoreo</span>
+        <div class="abs" style="left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;align-items:end">
+          <div><div style="font-family:var(--display);font-size:20px">Cartera Madison</div><div style="font-size:12px;color:#71717A">Desde 6 piezas: <b style="color:var(--sapphire)">$18</b> · Individual: $29</div></div>
+          <img src="logo-set/glamluxe-isotipo-color-claro.svg" alt="" style="width:26px">
+        </div>
+      </div>
+      <p class="mock-label">Post de producto / catálogo · precio dual</p>
+    </div>
+
+    <div>
+      <div class="card dark center"><img src="logo-set/glamluxe-principal-color-oscuro.svg" alt="" style="width:62%"></div>
+      <div class="card" style="background:#fff;margin-top:16px;padding:22px">
+        <div style="font-family:var(--display);font-size:20px">Hazell Pleitez</div>
+        <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--sapphire)">Founder</div>
+        <div class="abs" style="left:22px;bottom:20px;font-size:12px;color:#52525B">New York · WhatsApp · @glamluxe</div>
+        <img class="abs" src="logo-set/glamluxe-isotipo-color-claro.svg" alt="" style="right:20px;bottom:18px;width:28px">
+      </div>
+      <p class="mock-label">Tarjeta de presentación · frente y reverso</p>
+    </div>
+
+    <div><div style="display:flex;gap:16px;justify-content:center">
+      <div class="tag dark" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px">
+        <img src="logo-set/glamluxe-sello-color-oscuro.svg" alt="" style="width:100px">
+      </div>
+      <div class="tag" style="background:#fff;padding:46px 16px 16px;display:flex;flex-direction:column;gap:8px">
+        <div style="font-family:var(--display);font-size:16px">Lentes Soho</div>
+        <div style="font-size:10px;color:#71717A">REF · GL-0000</div>
+        <div class="lightline" style="width:40px;height:2px"></div>
+        <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--sapphire)">Wholesale 6+</div>
+        <img src="logo-set/glamluxe-isotipo-color-claro.svg" alt="" style="width:22px;margin-top:auto">
+      </div>
+    </div><p class="mock-label">Hang tag · frente y reverso</p></div>
+
+    <div>
+      <div class="bag dark center"><img src="logo-set/glamluxe-principal-cromado.svg" alt="" style="width:80%"></div>
+      <p class="mock-label">Bolsa de compras · negro mate + logo cromado (hot stamping)</p>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:48px">
+    <div>
+      <div class="email">
+        <div class="dark center" style="padding:22px"><img src="logo-set/glamluxe-horizontal-color-oscuro.svg" alt="" style="width:200px"></div>
+        <div style="padding:26px;text-align:center">
+          <div style="font-family:var(--script);font-size:28px;color:var(--sapphire)">gracias</div>
+          <div style="font-family:var(--display);font-size:24px;margin-bottom:8px">Tu pedido está reservado</div>
+          <p style="font-size:13px">Lo guardamos por 3 días mientras confirmamos tu pago.</p>
+          <span class="btn btn-primary" style="margin-top:16px;font-size:11px">Ver mi pedido</span>
+        </div>
+      </div>
+      <p class="mock-label">Email transaccional · header y CTA</p>
+    </div>
+    <div>
+      <div class="hero dark">
+        <div style="padding:40px;display:flex;flex-direction:column;justify-content:center;gap:14px">
+          <span class="eyebrow" style="color:var(--ice)">New York · Wholesale & Retail</span>
+          <div style="font-family:var(--display);font-size:38px;line-height:1.05;color:#fff">Brilla por mayor.</div>
+          <p>Ropa, carteras, lentes y accesorios. Precio mayorista automático desde 6 piezas.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="btn" style="background:var(--ice);color:var(--ink)">Comprar</span><span class="btn" style="border:1px solid #fff;color:#fff">Ver mayoreo</span></div>
+        </div>
+        <div class="center" style="background:var(--ink)"><img src="logo-set/glamluxe-sello-cromado.svg" alt="" style="width:60%"></div>
+      </div>
+      <p class="mock-label">Hero de la Home · web</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 09 IA -->
+<section class="dark" style="background:var(--ink)"><div class="wrap">
+  <span class="eyebrow" style="color:var(--ice)">09 · Contenido autónomo con IA</span>
+  <h2 style="color:#fff">La IA crea la escena.<br>La marca la firma.</h2>
+  <p class="lead" style="color:#A1A1AA">Flujo de 4 pasos para producir artes consistentes sin depender de un diseñador. El detalle y los prompts listos para copiar están en <code style="background:#1f1f22;color:#fff">branding/kit-ia/</code>.</p>
+  <div class="grid g4" style="margin-top:40px">
+    <div class="panel dark" style="border-color:#27272A"><h3 style="color:var(--ice)">1 · Generar</h3><p>Imagen con el "bloque de estilo" de la marca + plantilla de escena. Sin texto ni logo.</p></div>
+    <div class="panel dark" style="border-color:#27272A"><h3 style="color:var(--ice)">2 · Componer</h3><p>En Canva o Figma: plantilla con logo PNG real, tipografías y elementos gráficos.</p></div>
+    <div class="panel dark" style="border-color:#27272A"><h3 style="color:var(--ice)">3 · Escribir</h3><p>Copy con el "contexto de marca" en ChatGPT o Claude: caption, CTA y hashtags.</p></div>
+    <div class="panel dark" style="border-color:#27272A"><h3 style="color:var(--ice)">4 · Revisar</h3><p>Checklist de 8 puntos antes de publicar: color, logo, producto fiel, una sola acción.</p></div>
+  </div>
+</div></section>
+
+</body>
+</html>
