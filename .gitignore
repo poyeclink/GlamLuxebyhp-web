@@ -48,3 +48,8 @@ next-env.d.ts
 /.graphify-backup/
 .claude/settings.json.graphify-bak
 
+
+# material de branding y config local de herramientas (solo en local)
+/branding/
+/branding.zip
+/.impeccable/
