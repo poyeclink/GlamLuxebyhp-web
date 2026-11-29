@@ -89,9 +89,9 @@ export default async function AdminGuidePage() {
     .map(([, title]) => ({ id: headingId(title), title }));
 
   return (
-    <main className="mx-auto w-full min-w-0 max-w-6xl px-4 pb-24 pt-8 sm:px-6">
+    <main className="mx-auto w-full min-w-0 max-w-5xl px-4 pb-24 pt-8 sm:px-6">
       <LogoHorizontal className="mb-8 h-9 w-auto" title="GlamLuxebyHJ" />
-      <div className="lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-14">
+      <div className="lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-10">
         <GuideToc sections={sections} />
         <article className="min-w-0 max-w-3xl">
           <Markdown remarkPlugins={[remarkGfm]} components={components}>
