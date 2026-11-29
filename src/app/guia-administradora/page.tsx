@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import Markdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { LogoHorizontal } from "@/components/brand/Logo";
+import { GuideToc } from "@/components/guide/GuideToc";
 
 export const metadata: Metadata = {
   title: "Guía de la administradora",
@@ -36,7 +37,7 @@ const components: Components = {
   h2: ({ children }) => (
     <h2
       id={headingId(children)}
-      className="mt-14 scroll-mt-6 border-t border-border pt-10 font-display text-3xl text-foreground"
+      className="mt-14 scroll-mt-20 border-t lg:scroll-mt-8 border-border pt-10 font-display text-3xl text-foreground"
     >
       {children}
     </h2>
@@ -82,13 +83,22 @@ const components: Components = {
 
 export default async function AdminGuidePage() {
   const source = await readFile(path.join(process.cwd(), "docs", "GUIA-ADMINISTRADORA.md"), "utf8");
+  // El primer h2 es el índice rápido dentro del propio texto: no se repite en el índice fijo.
+  const sections = [...source.matchAll(/^## (.+)$/gm)]
+    .slice(1)
+    .map(([, title]) => ({ id: headingId(title), title }));
 
   return (
-    <main className="mx-auto max-w-3xl px-4 pb-24 pt-8 sm:px-6">
-      <LogoHorizontal className="mb-10 h-9 w-auto" title="GlamLuxebyHJ" />
-      <Markdown remarkPlugins={[remarkGfm]} components={components}>
-        {source}
-      </Markdown>
+    <main className="mx-auto w-full min-w-0 max-w-6xl px-4 pb-24 pt-8 sm:px-6">
+      <LogoHorizontal className="mb-8 h-9 w-auto" title="GlamLuxebyHJ" />
+      <div className="lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-14">
+        <GuideToc sections={sections} />
+        <article className="min-w-0 max-w-3xl">
+          <Markdown remarkPlugins={[remarkGfm]} components={components}>
+            {source}
+          </Markdown>
+        </article>
+      </div>
     </main>
   );
 }
